@@ -47,6 +47,7 @@ public class ProdutoServiceImp implements ProdutoService {
         produtoAtual.setDescricao(produto.getDescricao());
         produtoAtual.setPrecoCusto(produto.getPrecoCusto());
         produtoAtual.setPrecoVenda(produto.getPrecoVenda());
+        produtoAtual.setStatus(StatusProduto.ATIVO);
 
         return produtoRepository.save(produtoAtual);
     }

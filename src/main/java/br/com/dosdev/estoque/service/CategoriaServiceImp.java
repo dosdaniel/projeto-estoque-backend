@@ -44,6 +44,8 @@ public class CategoriaServiceImp implements CategoriaService {
         Categoria categoriaAtual = categoriaRepository.findById(id).orElseThrow(() -> new RuntimeException("Categoria nao encontrada"));
 
         categoriaAtual.setNomeCategoria(categoria.getNomeCategoria());
+        categoriaAtual.setStatus(StatusCategoria.ATIVO);
+
         return categoriaRepository.save(categoriaAtual);
     }
 }
