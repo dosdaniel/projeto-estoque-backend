@@ -1,5 +1,6 @@
 package br.com.dosdev.estoque.rest;
 
+import br.com.dosdev.estoque.dto.ProdutoResponseDTO;
 import br.com.dosdev.estoque.model.Produto;
 import br.com.dosdev.estoque.service.ProdutoService;
 import jakarta.validation.Valid;
@@ -18,29 +19,29 @@ public class ProdutoController {
     private ProdutoService produtoService;
 
     @PostMapping
-    public ResponseEntity<Produto> criarProduto(@Valid @RequestBody Produto produto) {
-        Produto novoProduto = produtoService.save(produto);
+    public ResponseEntity<ProdutoResponseDTO> criarProduto(@Valid @RequestBody Produto produto) {
+        ProdutoResponseDTO novoProduto = produtoService.criarProduto(produto);
         return new ResponseEntity<>(novoProduto, HttpStatus.CREATED);
     }
 
     @GetMapping
-    public ResponseEntity<List<Produto>> listarProdutos(){
-        List<Produto> produtos = produtoService.findAll();
+    public ResponseEntity<List<ProdutoResponseDTO>> listarProdutos(){
+        List<ProdutoResponseDTO> produtos = produtoService.findDtoAll();
         return ResponseEntity.ok(produtos);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Produto> buscarProdutoPorId(@PathVariable Long id) {
-        return produtoService.findById(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
+    public ResponseEntity<ProdutoResponseDTO> buscarProdutoPorId(@PathVariable Long id) {
+        return produtoService.findDtoById(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Produto> atualizarProduto(@PathVariable Long id, @Valid @RequestBody Produto produto) {
+    public ResponseEntity<ProdutoResponseDTO> atualizarProduto(@PathVariable Long id, @Valid @RequestBody Produto produto) {
         try{
-            Produto produtoAtualizado = produtoService.update(id, produto);
-            return ResponseEntity.ok(produtoAtualizado);
+            ProdutoResponseDTO produtoResponseDTO = produtoService.update(id, produto);
+            return ResponseEntity.ok(produtoResponseDTO);
         } catch(RuntimeException e) {
-            return ResponseEntity.notFound().build();
+            return ResponseEntity.badRequest().body(null);
         }
     }
 

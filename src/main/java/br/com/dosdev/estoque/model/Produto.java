@@ -1,11 +1,11 @@
 package br.com.dosdev.estoque.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -39,9 +39,13 @@ public class Produto {
     @Column(name = "data_cadastro", updatable = false)
     private LocalDateTime dataCadastro;
 
-    @UpdateTimestamp
     @Column(name = "data_atualizacao")
     private LocalDateTime dataAtualizacao;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_categoria", nullable = false)
+    @JsonIgnoreProperties("produtos")
+    private Categoria categoria;
 
     @Enumerated(EnumType.STRING)
     @Column()
@@ -59,5 +63,10 @@ public class Produto {
         this.quantidadeEstoque = quantidadeEstoque;
         this.dataCadastro = dataCadastro;
         this.dataAtualizacao = dataAtualizacao;
+    }
+
+    @PreUpdate
+    public void aoAtualizar() {
+        this.dataAtualizacao = LocalDateTime.now();
     }
 }

@@ -1,13 +1,15 @@
 package br.com.dosdev.estoque.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -25,9 +27,12 @@ public class Categoria {
     @Column(name = "data_cadastro", updatable = false)
     private LocalDateTime dataCadastro;
 
-    @UpdateTimestamp
     @Column(name = "data_atualizacao")
     private LocalDateTime dataAtualizacao;
+
+    @OneToMany
+    @JsonIgnoreProperties("categoria")
+    private Set<Produto> produtos = new HashSet<>();
 
     @Enumerated(EnumType.STRING)
     @Column()
@@ -39,5 +44,10 @@ public class Categoria {
 
     public Categoria(String nomeCategoria) {
         this.nomeCategoria = nomeCategoria;
+    }
+
+    @PreUpdate
+    public void aoAtualizar() {
+        this.dataAtualizacao = LocalDateTime.now();
     }
 }
